@@ -39,6 +39,10 @@
     "en": "Calves",
     "pt": "Panturrilhas"
   },
+  "cardio": {
+    "en": "Cardio",
+    "pt": "Cardio"
+  },
   "cardiovascular system": {
     "en": "Cardiovascular system",
     "pt": "Sistema cardiovascular"
@@ -111,9 +115,21 @@
     "en": "Lower abs",
     "pt": "Abdominais inferiores"
   },
+  "lower arms": {
+    "en": "Lower arms",
+    "pt": "Antebraços"
+  },
   "lower back": {
     "en": "Lower back",
     "pt": "Lombar"
+  },
+  "lower legs": {
+    "en": "Lower legs",
+    "pt": "Pernas inferiores"
+  },
+  "neck": {
+    "en": "Neck",
+    "pt": "Pescoço"
   },
   "obliques": {
     "en": "Obliques",
@@ -179,6 +195,10 @@
     "en": "Triceps",
     "pt": "Tríceps"
   },
+  "upper arms": {
+    "en": "Upper arms",
+    "pt": "Braços"
+  },
   "upper back": {
     "en": "Upper back",
     "pt": "Costas superiores"
@@ -186,6 +206,14 @@
   "upper chest": {
     "en": "Upper chest",
     "pt": "Peitoral superior"
+  },
+  "upper legs": {
+    "en": "Upper legs",
+    "pt": "Coxas"
+  },
+  "waist": {
+    "en": "Waist",
+    "pt": "Cintura"
   },
   "wrist extensors": {
     "en": "Wrist extensors",
