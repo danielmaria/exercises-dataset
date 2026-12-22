@@ -18,7 +18,7 @@ sh scripts/direct-net.sh git push origin main  # push without the proxy (also de
 - The machine's shell exports a corporate proxy that is often unreachable, so a plain `git push`, `git fetch` or `curl` can fail. Run network commands through `sh scripts/direct-net.sh <cmd>`, which bypasses the proxy for that one command only.
 - Never change `~/.zshrc` or the global git config to work around the proxy.
 - The remote is HTTPS; git gets credentials from the macOS keychain. The `gh` CLI is not installed.
-- Every push to `main` triggers `.github/workflows/deploy.yml`, which publishes the **whole repository root** to GitHub Pages. Any committed file becomes public on the site.
+- Every push to `main` triggers `.github/workflows/deploy.yml`: it validates `data/exercises.json` against the schema, then publishes a staged `_site/` (only `index.html`, `data/exercises.json`, `images/`, `videos/`) to GitHub Pages. Other committed files (scripts, docs, `.github`) are not published.
 
 ## Data
 - `data/exercises.json` is the source of truth; `data/exercises.schema.json` describes it. The schema sets `additionalProperties: false`, so adding a field or a language means updating the schema too.
@@ -27,10 +27,9 @@ sh scripts/direct-net.sh git push origin main  # push without the proxy (also de
 - Media is © Gym visual, not MIT: keep it at 180×180 and keep each record's `attribution` field (see `NOTICE.md`).
 
 ## Gallery (`index.html`)
-- Self-contained vanilla HTML/CSS/JS. It does **not** fetch `data/exercises.json`: a full copy of the dataset is inlined as `const EXERCISES = [...]` on one ~12 MB line. Never print or read that line whole; use `cut -c1-200 index.html` or search with trimmed output.
+- Vanilla HTML/CSS/JS. It loads `data/exercises.json` at startup with `fetch()`, so it must be served over HTTP (opening the file directly will not load data). Names are objects `{en, pt}`; search matches both names, accent-insensitively.
 - Images and GIFs load from the relative `images/` and `videos/` paths. State lives in one `state` object; `applyFilters()` re-renders the grid, and more cards are appended by infinite scroll.
 
 ## Known gaps
-- The inlined copy in `index.html` is out of date: it has the older upstream format (`instructions` plus 10 languages, no `pt`). Editing `data/exercises.json` does not change the gallery. The modal's language list is also hardcoded without `pt`.
-- The "DB Setup" script at the end of `index.html` refers to elements that no longer exist in the markup, so it throws on load. The gallery is unaffected because `init()` runs first.
+- The "DB Setup" script at the end of `index.html` refers to elements that no longer exist in the markup, so it throws on load. The gallery is unaffected because `init()` runs first. Its SQL template still uses the old upstream column layout.
 - `README.md` is out of date: it lists the 10 upstream languages, and its raw URLs point at the upstream repository, not this fork's data.

@@ -1,0 +1,202 @@
+{
+  "abdominals": {
+    "en": "Abdominals",
+    "pt": "Abdominais"
+  },
+  "abductors": {
+    "en": "Abductors",
+    "pt": "Abdutores"
+  },
+  "abs": {
+    "en": "Abs",
+    "pt": "Abdominais"
+  },
+  "adductors": {
+    "en": "Adductors",
+    "pt": "Adutores"
+  },
+  "ankle stabilizers": {
+    "en": "Ankle stabilizers",
+    "pt": "Estabilizadores do tornozelo"
+  },
+  "ankles": {
+    "en": "Ankles",
+    "pt": "Tornozelos"
+  },
+  "back": {
+    "en": "Back",
+    "pt": "Costas"
+  },
+  "biceps": {
+    "en": "Biceps",
+    "pt": "Bíceps"
+  },
+  "brachialis": {
+    "en": "Brachialis",
+    "pt": "Braquial"
+  },
+  "calves": {
+    "en": "Calves",
+    "pt": "Panturrilhas"
+  },
+  "cardiovascular system": {
+    "en": "Cardiovascular system",
+    "pt": "Sistema cardiovascular"
+  },
+  "chest": {
+    "en": "Chest",
+    "pt": "Peito"
+  },
+  "core": {
+    "en": "Core",
+    "pt": "Core"
+  },
+  "deltoids": {
+    "en": "Deltoids",
+    "pt": "Deltoides"
+  },
+  "delts": {
+    "en": "Delts",
+    "pt": "Deltoides"
+  },
+  "feet": {
+    "en": "Feet",
+    "pt": "Pés"
+  },
+  "forearms": {
+    "en": "Forearms",
+    "pt": "Antebraços"
+  },
+  "glutes": {
+    "en": "Glutes",
+    "pt": "Glúteos"
+  },
+  "grip muscles": {
+    "en": "Grip muscles",
+    "pt": "Músculos da pegada"
+  },
+  "groin": {
+    "en": "Groin",
+    "pt": "Virilha"
+  },
+  "hamstrings": {
+    "en": "Hamstrings",
+    "pt": "Posteriores da coxa"
+  },
+  "hands": {
+    "en": "Hands",
+    "pt": "Mãos"
+  },
+  "hip flexors": {
+    "en": "Hip flexors",
+    "pt": "Flexores do quadril"
+  },
+  "inner thighs": {
+    "en": "Inner thighs",
+    "pt": "Parte interna da coxa"
+  },
+  "latissimus dorsi": {
+    "en": "Latissimus dorsi",
+    "pt": "Grande dorsal"
+  },
+  "lats": {
+    "en": "Lats",
+    "pt": "Dorsais"
+  },
+  "levator scapulae": {
+    "en": "Levator scapulae",
+    "pt": "Elevador da escápula"
+  },
+  "lower abs": {
+    "en": "Lower abs",
+    "pt": "Abdominais inferiores"
+  },
+  "lower back": {
+    "en": "Lower back",
+    "pt": "Lombar"
+  },
+  "obliques": {
+    "en": "Obliques",
+    "pt": "Oblíquos"
+  },
+  "pectorals": {
+    "en": "Pectorals",
+    "pt": "Peitorais"
+  },
+  "quadriceps": {
+    "en": "Quadriceps",
+    "pt": "Quadríceps"
+  },
+  "quads": {
+    "en": "Quads",
+    "pt": "Quadríceps"
+  },
+  "rear deltoids": {
+    "en": "Rear deltoids",
+    "pt": "Deltoide posterior"
+  },
+  "rhomboids": {
+    "en": "Rhomboids",
+    "pt": "Romboides"
+  },
+  "rotator cuff": {
+    "en": "Rotator cuff",
+    "pt": "Manguito rotador"
+  },
+  "serratus anterior": {
+    "en": "Serratus anterior",
+    "pt": "Serrátil anterior"
+  },
+  "shins": {
+    "en": "Shins",
+    "pt": "Tibial anterior"
+  },
+  "shoulders": {
+    "en": "Shoulders",
+    "pt": "Ombros"
+  },
+  "soleus": {
+    "en": "Soleus",
+    "pt": "Sóleo"
+  },
+  "spine": {
+    "en": "Spine",
+    "pt": "Coluna vertebral"
+  },
+  "sternocleidomastoid": {
+    "en": "Sternocleidomastoid",
+    "pt": "Esternocleidomastóideo"
+  },
+  "trapezius": {
+    "en": "Trapezius",
+    "pt": "Trapézio"
+  },
+  "traps": {
+    "en": "Traps",
+    "pt": "Trapézio"
+  },
+  "triceps": {
+    "en": "Triceps",
+    "pt": "Tríceps"
+  },
+  "upper back": {
+    "en": "Upper back",
+    "pt": "Costas superiores"
+  },
+  "upper chest": {
+    "en": "Upper chest",
+    "pt": "Peitoral superior"
+  },
+  "wrist extensors": {
+    "en": "Wrist extensors",
+    "pt": "Extensores do punho"
+  },
+  "wrist flexors": {
+    "en": "Wrist flexors",
+    "pt": "Flexores do punho"
+  },
+  "wrists": {
+    "en": "Wrists",
+    "pt": "Punhos"
+  }
+}

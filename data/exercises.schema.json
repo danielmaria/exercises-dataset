@@ -18,6 +18,16 @@
       "required": ["en", "pt"],
       "additionalProperties": false
     },
+    "languageNameMap": {
+      "type": "object",
+      "description": "Exercise name keyed by ISO 639-1 language code.",
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "pt": { "type": "string", "minLength": 1 }
+      },
+      "required": ["en", "pt"],
+      "additionalProperties": false
+    },
     "steps": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
@@ -31,9 +41,8 @@
           "pattern": "^[0-9]{4}$"
         },
         "name": {
-          "type": "string",
-          "description": "Full exercise name (e.g. \"3/4 sit-up\").",
-          "minLength": 1
+          "$ref": "#/$defs/languageNameMap",
+          "description": "Full exercise name keyed by language: en is the original, pt is Brazilian Portuguese (e.g. \"3/4 sit-up\" / \"Abdominal 3/4\")."
         },
         "category": {
           "type": "string",

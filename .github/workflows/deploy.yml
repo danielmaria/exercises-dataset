@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,7 +16,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install jsonschema
+        run: pip install jsonschema
+
+      - name: Validate exercises.json against its schema
+        run: python3 -c "import json, jsonschema; jsonschema.validate(json.load(open('data/exercises.json')), json.load(open('data/exercises.schema.json')))"
+
   deploy:
+    needs: validate
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,11 +44,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Publish only what the site needs (not .git, .github, scripts, docs)
+      - name: Stage site
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/exercises.json _site/data/
+          cp -R images videos _site/
+
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4
