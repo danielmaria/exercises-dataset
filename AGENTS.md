@@ -38,7 +38,3 @@ sh scripts/direct-net.sh git push origin main  # push without the proxy (also de
 ## Gallery (`index.html`)
 - Vanilla HTML/CSS/JS. It loads `data/exercises.json` at startup with `fetch()`, so it must be served over HTTP (opening the file directly will not load data). Names are objects `{en, pt}`; search matches both names, accent-insensitively.
 - Images and GIFs load from the relative `images/` and `videos/` paths. State lives in one `state` object; `applyFilters()` re-renders the grid, and more cards are appended by infinite scroll.
-
-## Known gaps
-- The "DB Setup" script at the end of `index.html` refers to elements that no longer exist in the markup, so it throws on load. The gallery is unaffected because `init()` runs first. Its SQL template still uses the old upstream column layout.
-- `README.md` is out of date: it lists the 10 upstream languages, and its raw URLs point at the upstream repository, not this fork's data.

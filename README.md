@@ -11,7 +11,7 @@
   <img src="videos/0334-DsgkuIt.gif" width="120" alt="dumbbell lateral raise" />
 </p>
 
-**A remote exercise database accessed via HTTP requests. 1,324 exercises with metadata, multilingual instructions, and media assets.**
+**A remote exercise database accessed via HTTP requests. 1,324 exercises with metadata, names and instructions in English and Portuguese, suggested alternatives, and media assets.**
 
 [![Exercises](https://img.shields.io/badge/Exercises-1324-blue?style=flat-square)](data/exercises.json)
 [![Access](https://img.shields.io/badge/Access-HTTP-brightgreen?style=flat-square)](#-fetching-data-via-http)
@@ -26,6 +26,8 @@
 
 A remote data source for other projects to consume via HTTP requests. Your application fetches exercise data, metadata, and media from this repository without needing local files.
 
+This is a fork of [hasaneyldrm/exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset). Its data has diverged: names and instructions are in English and Brazilian Portuguese only, and some exercises list suggested alternatives.
+
 ---
 
 ## 🚀 Fetching Data via HTTP
@@ -36,7 +38,7 @@ Fetch the complete dataset:
 
 ```javascript
 const response = await fetch(
-  'https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json'
+  'https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json'
 );
 const exercises = await response.json();
 
@@ -47,20 +49,21 @@ console.log(exercises.length); // 1324
 
 ```javascript
 const response = await fetch(
-  'https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json'
+  'https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json'
 );
 const exercises = await response.json();
 
 // Find by ID
 const exercise = exercises.find(e => e.id === '0001');
-console.log(exercise.name); // "3/4 sit-up"
+console.log(exercise.name.en); // "3/4 sit-up"
+console.log(exercise.name.pt); // "Abdominal 3/4"
 ```
 
 ### 3. Filter Exercises
 
 ```javascript
 const response = await fetch(
-  'https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json'
+  'https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json'
 );
 const exercises = await response.json();
 
@@ -79,15 +82,15 @@ Once you have an exercise record, fetch its image:
 const exercise = exercises.find(e => e.id === '0001');
 
 // Build the raw GitHub URL for the image
-const imageUrl = `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.image}`;
+const imageUrl = `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.image}`;
 
 // Now fetch the image
 const imageResponse = await fetch(imageUrl);
 const imageBlob = await imageResponse.blob();
-const imageUrl = URL.createObjectURL(imageBlob);
+const objectUrl = URL.createObjectURL(imageBlob);
 
 // Use in HTML
-document.querySelector('img').src = imageUrl;
+document.querySelector('img').src = objectUrl;
 ```
 
 ### 5. Fetch Exercise Media (GIF)
@@ -96,7 +99,7 @@ document.querySelector('img').src = imageUrl;
 const exercise = exercises.find(e => e.id === '0001');
 
 // Build the raw GitHub URL for the GIF
-const gifUrl = `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.gif_url}`;
+const gifUrl = `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.gif_url}`;
 
 // Use directly in HTML
 document.querySelector('img').src = gifUrl;
@@ -118,7 +121,7 @@ const alternatives = (exercise.alternatives ?? [])
 async function getExerciseWithMedia(exerciseId) {
   // 1. Fetch all exercises
   const response = await fetch(
-    'https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json'
+    'https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json'
   );
   const exercises = await response.json();
   
@@ -127,8 +130,8 @@ async function getExerciseWithMedia(exerciseId) {
   if (!exercise) return null;
   
   // 3. Build media URLs
-  const imageUrl = `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.image}`;
-  const gifUrl = `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.gif_url}`;
+  const imageUrl = `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.image}`;
+  const gifUrl = `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.gif_url}`;
   
   return {
     id: exercise.id,
@@ -136,7 +139,7 @@ async function getExerciseWithMedia(exerciseId) {
     category: exercise.category,
     equipment: exercise.equipment,
     target: exercise.target,
-    instructions: exercise.instruction_steps.en,
+    instructions: exercise.instruction_steps.en, // or .pt
     image: imageUrl,
     gif: gifUrl
   };
@@ -144,7 +147,7 @@ async function getExerciseWithMedia(exerciseId) {
 
 // Usage
 const ex = await getExerciseWithMedia('0001');
-console.log(ex.name);        // "3/4 sit-up"
+console.log(ex.name.en);     // "3/4 sit-up"
 console.log(ex.image);       // Full URL to image
 console.log(ex.gif);         // Full URL to GIF
 console.log(ex.instructions); // Array of instruction steps
@@ -159,7 +162,8 @@ The repository contains:
 ```
 data/
 ├── exercises.json           # All 1,324 exercise records
-└── exercises.schema.json    # JSON Schema for reference
+├── exercises.schema.json    # JSON Schema for reference
+└── muscles.json             # English and Portuguese names of muscles and body parts
 
 images/                      # 180×180 thumbnails
 videos/                      # 180×180 animation GIFs
@@ -167,9 +171,9 @@ videos/                      # 180×180 animation GIFs
 
 ### Raw GitHub URLs
 
-- **JSON Data**: `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json`
-- **Images**: `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/{filename}`
-- **GIFs**: `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/{filename}`
+- **JSON Data**: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json`
+- **Images**: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/images/{filename}`
+- **GIFs**: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/videos/{filename}`
 
 ---
 
@@ -180,14 +184,14 @@ Each exercise record contains:
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | Unique 4-digit identifier (e.g., `"0001"`) |
-| `name` | string | Exercise name |
+| `name` | object | Exercise name by language (`en`, `pt`) |
 | `category` | string | Body part (e.g., `"chest"`, `"back"`) |
 | `body_part` | string | Same as category |
 | `equipment` | string | Equipment needed (e.g., `"dumbbell"`, `"body weight"`) |
 | `target` | string | Primary muscle (e.g., `"biceps"`) |
 | `muscle_group` | string | Synergist muscle group |
 | `secondary_muscles` | array | Additional muscles engaged |
-| `instruction_steps` | object | Steps by language (`en`, `es`, `it`, `tr`, `ru`, `zh`, `hi`, `pl`, `ko`, `fr`) |
+| `instruction_steps` | object | Steps by language (`en`, `pt`), each an array of strings |
 | `alternatives` | array, optional | Ids of 1 to 5 suggested alternative exercises, best option first (e.g., `["0200", "0241"]`) |
 | `image` | string | Path to 180×180 thumbnail (e.g., `"images/0001-2gPfomN.jpg"`) |
 | `gif_url` | string | Path to 180×180 GIF (e.g., `"videos/0001-2gPfomN.gif"`) |
@@ -215,7 +219,10 @@ It fails on unknown ids and self-references. It only warns when `target` or `bod
 ```json
 {
   "id": "0001",
-  "name": "3/4 sit-up",
+  "name": {
+    "en": "3/4 sit-up",
+    "pt": "Abdominal 3/4"
+  },
   "category": "waist",
   "body_part": "waist",
   "equipment": "body weight",
@@ -227,7 +234,6 @@ It fails on unknown ids and self-references. It only warns when `target` or `bod
       "Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
       "Repeat for the desired number of repetitions."
     ],
-    "es": [...],
     "pt": [...]
   },
   "muscle_group": "hip flexors",
@@ -278,16 +284,17 @@ Use this when generating features or integrations:
 
 > This project consumes exercise data from a remote GitHub repository via HTTP requests. The workflow is:
 >
-> 1. **Fetch exercises**: GET `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json`
+> 1. **Fetch exercises**: GET `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json`
 > 2. **Parse JSON**: Extract exercise records (1,324 total)
 > 3. **Filter/search**: Find exercises by id, category, equipment, target, etc.
 > 4. **Fetch media**: Use `exercise.image` and `exercise.gif_url` paths to construct raw GitHub URLs:
->    - Image: `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.image}`
->    - GIF: `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/${exercise.gif_url}`
+>    - Image: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.image}`
+>    - GIF: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.gif_url}`
 >
 > Each exercise has:
-> - id, name, category, body_part, equipment, target, muscle_group, secondary_muscles
-> - instruction_steps: object with language codes (en, es, it, tr, ru, zh, hi, pl, ko, fr) containing arrays of step strings
+> - name: object with `en` and `pt`
+> - id, category, body_part, equipment, target, muscle_group, secondary_muscles
+> - instruction_steps: object with language codes (en, pt) containing arrays of step strings
 > - image & gif_url: relative paths (prepend raw GitHub URL prefix)
 > - alternatives (optional): ids of suggested alternative exercises, best first; one direction only, never swap automatically
 > - media_id, attribution, created_at metadata
