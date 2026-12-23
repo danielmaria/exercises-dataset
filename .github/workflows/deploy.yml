@@ -32,6 +32,9 @@ jobs:
       - name: Validate exercises.json against its schema
         run: python3 -c "import json, jsonschema; jsonschema.validate(json.load(open('data/exercises.json')), json.load(open('data/exercises.schema.json')))"
 
+      - name: Check exercise alternatives
+        run: python3 scripts/check-alternatives.py
+
   deploy:
     needs: validate
 

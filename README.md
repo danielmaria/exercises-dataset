@@ -102,6 +102,16 @@ const gifUrl = `https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/
 document.querySelector('img').src = gifUrl;
 ```
 
+### 6. Get Suggested Alternatives
+
+```javascript
+const exercise = exercises.find(e => e.id === '0201');
+
+// The field is optional, so fall back to an empty list
+const alternatives = (exercise.alternatives ?? [])
+  .map(id => exercises.find(e => e.id === id));
+```
+
 ### Complete Example
 
 ```javascript
@@ -178,11 +188,27 @@ Each exercise record contains:
 | `muscle_group` | string | Synergist muscle group |
 | `secondary_muscles` | array | Additional muscles engaged |
 | `instruction_steps` | object | Steps by language (`en`, `es`, `it`, `tr`, `ru`, `zh`, `hi`, `pl`, `ko`, `fr`) |
+| `alternatives` | array, optional | Ids of 1 to 5 suggested alternative exercises, best option first (e.g., `["0200", "0241"]`) |
 | `image` | string | Path to 180×180 thumbnail (e.g., `"images/0001-2gPfomN.jpg"`) |
 | `gif_url` | string | Path to 180×180 GIF (e.g., `"videos/0001-2gPfomN.gif"`) |
 | `media_id` | string | Original media reference |
 | `attribution` | string | © Gym visual — https://gymvisual.com/ |
 | `created_at` | string | ISO 8601 timestamp |
+
+### Alternatives
+
+- `alternatives` is only present when an exercise has suggestions.
+- They are **suggestions, not automatic swaps**: a coach should decide which ones are safe for each person.
+- They go **one direction only**: if A lists B, B does not necessarily list A, because B may be harder or riskier.
+- Every id exists in the dataset, and an exercise never lists itself. Existing ids are never changed or reused.
+
+Check them after editing the data (Python standard library only):
+
+```bash
+python3 scripts/check-alternatives.py
+```
+
+It fails on unknown ids and self-references. It only warns when `target` or `body_part` differ, because some differences are valid.
 
 ### Example Record
 
@@ -263,6 +289,7 @@ Use this when generating features or integrations:
 > - id, name, category, body_part, equipment, target, muscle_group, secondary_muscles
 > - instruction_steps: object with language codes (en, es, it, tr, ru, zh, hi, pl, ko, fr) containing arrays of step strings
 > - image & gif_url: relative paths (prepend raw GitHub URL prefix)
+> - alternatives (optional): ids of suggested alternative exercises, best first; one direction only, never swap automatically
 > - media_id, attribution, created_at metadata
 >
 > Example: To display an exercise, fetch the JSON, find the record, extract instruction_steps for the desired language, then fetch the media using the constructed GitHub raw URLs.
