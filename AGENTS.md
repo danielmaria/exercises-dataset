@@ -1,6 +1,6 @@
 # AGENTS.md — Exercises Dataset
 
-Static dataset of 1,324 gym exercises (JSON + thumbnails + GIFs) that other projects consume over HTTP, plus a single-page gallery. This is a fork (`danielmaria/exercises-dataset`) of `hasaneyldrm/exercises-dataset`, and its data has diverged from upstream.
+Static dataset of 1,325 gym exercises (JSON + thumbnails + GIFs) that other projects consume over HTTP, plus a single-page gallery. This is a fork (`danielmaria/exercises-dataset`) of `hasaneyldrm/exercises-dataset`, and its data has diverged from upstream.
 
 There is no build step, package manager, linter or test suite.
 
@@ -33,7 +33,7 @@ sh scripts/direct-net.sh git push origin main  # push without the proxy (also de
   - Names are sometimes duplicated and instructions sometimes describe another movement, so check the id and look at the GIF (e.g. `0603` "Lever shoulder press" is a landmine squat and press).
   - Never change or reuse an existing `id`: alternatives and other apps refer to it.
 - Media files are named `images/{id}-{media_id}.jpg` and `videos/{id}-{media_id}.gif` (the "videos" are GIFs). Every record has both files and there are no orphans; keep it that way. `category` always equals `body_part`.
-- Media is © Gym visual, not MIT: keep it at 180×180 and keep each record's `attribution` field (see `NOTICE.md`).
+- Media is © Gym visual, not MIT, except `5202` (Meadows row), an original illustration that must not be credited to Gym visual: keep it at 180×180 and keep each record's `attribution` field (see `NOTICE.md`).
 
 ## Gallery (`index.html`)
 - Vanilla HTML/CSS/JS. It loads `data/exercises.json` at startup with `fetch()`, so it must be served over HTTP (opening the file directly will not load data). Names are objects `{en, pt}`; search matches both names, accent-insensitively.

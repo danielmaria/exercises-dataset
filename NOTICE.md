@@ -18,6 +18,12 @@ Per the rights holder's permission, the media is included under the following te
 If you use this media, keep the attribution intact and respect the 180×180
 resolution limit.
 
+## Exception: original media
+
+The image and GIF for exercise `5202` (Meadows row) are original illustrations
+made for this dataset. They are not Gym visual media, and the Gym visual terms in
+this file do not apply to them.
+
 ## Reuse & licensing
 
 The media is included here with the rights holder's **separate written

@@ -11,9 +11,9 @@
   <img src="videos/0334-DsgkuIt.gif" width="120" alt="dumbbell lateral raise" />
 </p>
 
-**A remote exercise database accessed via HTTP requests. 1,324 exercises with metadata, names and instructions in English and Portuguese, suggested alternatives, and media assets.**
+**A remote exercise database accessed via HTTP requests. 1,325 exercises with metadata, names and instructions in English and Portuguese, suggested alternatives, and media assets.**
 
-[![Exercises](https://img.shields.io/badge/Exercises-1324-blue?style=flat-square)](data/exercises.json)
+[![Exercises](https://img.shields.io/badge/Exercises-1325-blue?style=flat-square)](data/exercises.json)
 [![Access](https://img.shields.io/badge/Access-HTTP-brightgreen?style=flat-square)](#-fetching-data-via-http)
 [![Format](https://img.shields.io/badge/Format-JSON-orange?style=flat-square)](#-data-schema)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20media-blue?style=flat-square)](LICENSE)
@@ -42,7 +42,7 @@ const response = await fetch(
 );
 const exercises = await response.json();
 
-console.log(exercises.length); // 1324
+console.log(exercises.length); // 1325
 ```
 
 ### 2. Find an Exercise
@@ -161,7 +161,7 @@ The repository contains:
 
 ```
 data/
-├── exercises.json           # All 1,324 exercise records
+├── exercises.json           # All 1,325 exercise records
 ├── exercises.schema.json    # JSON Schema for reference
 └── muscles.json             # English and Portuguese names of muscles and body parts
 
@@ -196,7 +196,7 @@ Each exercise record contains:
 | `image` | string | Path to 180×180 thumbnail (e.g., `"images/0001-2gPfomN.jpg"`) |
 | `gif_url` | string | Path to 180×180 GIF (e.g., `"videos/0001-2gPfomN.gif"`) |
 | `media_id` | string | Original media reference |
-| `attribution` | string | © Gym visual — https://gymvisual.com/ |
+| `attribution` | string | Media credit: © Gym visual — https://gymvisual.com/, except `5202` (original illustration) |
 | `created_at` | string | ISO 8601 timestamp |
 
 ### Alternatives
@@ -251,12 +251,12 @@ It fails on unknown ids and self-references. It only warns when `target` or `bod
 
 ## 📊 Available Data
 
-**1,324 total exercises** distributed by:
+**1,325 total exercises** distributed by:
 
 **Body Part**:
 - Upper Arms: 292
 - Upper Legs: 227
-- Back: 203
+- Back: 204
 - Waist: 169
 - Chest: 163
 - Shoulders: 143
@@ -269,7 +269,7 @@ It fails on unknown ids and self-references. It only warns when `target` or `bod
 - Body Weight: 325
 - Dumbbell: 294
 - Cable: 157
-- Barbell: 154
+- Barbell: 155
 - Leverage Machine: 81
 - Band: 54
 - Smith Machine: 48
@@ -285,7 +285,7 @@ Use this when generating features or integrations:
 > This project consumes exercise data from a remote GitHub repository via HTTP requests. The workflow is:
 >
 > 1. **Fetch exercises**: GET `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/data/exercises.json`
-> 2. **Parse JSON**: Extract exercise records (1,324 total)
+> 2. **Parse JSON**: Extract exercise records (1,325 total)
 > 3. **Filter/search**: Find exercises by id, category, equipment, target, etc.
 > 4. **Fetch media**: Use `exercise.image` and `exercise.gif_url` paths to construct raw GitHub URLs:
 >    - Image: `https://raw.githubusercontent.com/danielmaria/exercises-dataset/main/${exercise.image}`
@@ -306,5 +306,5 @@ Use this when generating features or integrations:
 ## 📄 License
 
 - **Code & data**: MIT License
-- **Media** (images & GIFs): © [Gym visual](https://gymvisual.com/) — redistributed with permission
+- **Media** (images & GIFs): © [Gym visual](https://gymvisual.com/) — redistributed with permission, except the original illustration for `5202` (Meadows row)
 - See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for details

@@ -39553,6 +39553,57 @@
     "attribution": "© Gym visual — https://gymvisual.com/"
   },
   {
+    "id": "5202",
+    "name": {
+      "en": "Meadows row",
+      "pt": "Remada Meadows"
+    },
+    "category": "back",
+    "body_part": "back",
+    "equipment": "barbell",
+    "instruction_steps": {
+      "en": [
+        "Anchor one end of a barbell in a landmine attachment or a protected corner and load the other end with weight plates.",
+        "Stand side-on to the loaded end, so that the bar is perpendicular to your body, with the working arm closest to the bar.",
+        "Take a staggered stance with the foot opposite the working arm in front, hinge at the hips with a flat back, and rest your free forearm on the front thigh.",
+        "Grip the end of the bar with an overhand grip and let your arm extend fully, feeling a stretch in your back.",
+        "Drive your elbow up and back, pulling the end of the bar towards your hip without twisting your torso.",
+        "Pause for a moment at the top, squeezing your shoulder blade back.",
+        "Slowly lower the bar until your arm is fully extended again.",
+        "Repeat for the desired number of repetitions, then switch sides."
+      ],
+      "pt": [
+        "Prenda uma ponta da barra em um suporte landmine ou em um canto protegido e coloque as anilhas na outra ponta.",
+        "Fique de lado para a ponta com as anilhas, com a barra perpendicular ao corpo e o braço que vai trabalhar mais próximo da barra.",
+        "Posicione os pés em base alternada, com o pé oposto ao braço que trabalha à frente, incline o tronco a partir dos quadris com as costas retas e apoie o antebraço livre na coxa da frente.",
+        "Segure a ponta da barra com pegada pronada e deixe o braço estender por completo, sentindo o alongamento nas costas.",
+        "Leve o cotovelo para cima e para trás, puxando a ponta da barra em direção ao quadril sem girar o tronco.",
+        "Faça uma pausa por um momento no topo, contraindo a escápula para trás.",
+        "Abaixe a barra lentamente até estender o braço por completo novamente.",
+        "Repita pelo número desejado de repetições e troque de lado."
+      ]
+    },
+    "muscle_group": "biceps",
+    "secondary_muscles": [
+      "biceps",
+      "rear deltoids",
+      "forearms"
+    ],
+    "target": "upper back",
+    "image": "images/5202-mDw5R0w.jpg",
+    "gif_url": "videos/5202-mDw5R0w.gif",
+    "media_id": "mDw5R0w",
+    "created_at": "2026-12-26T15:59:54.888807+00:00",
+    "attribution": "Original illustration made for this dataset (not Gym visual media)",
+    "alternatives": [
+      "0292",
+      "0541",
+      "0589",
+      "0189",
+      "1350"
+    ]
+  },
+  {
     "id": "1353",
     "name": {
       "en": "Medicine ball catch and overhead throw",
